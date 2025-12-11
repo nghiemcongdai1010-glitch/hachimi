@@ -1,0 +1,80 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #000;
+    height: 100%;
+    width: 100%;
+}
+
+canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Mưa tim ở dưới cùng (nền) */
+#heartRain {
+    z-index: 1;
+}
+
+/* Hiệu ứng bắn tim hồng từ giữa màn hình nằm trên mưa tim */
+#pinkboard {
+    z-index: 2;
+}
+#tenTrongTim {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-weight: bold;
+    color: #fff;
+    text-align: center;
+    pointer-events: none;
+    z-index: 999;                    /* luôn nằm trên cùng */
+    line-height: 1.2;
+    opacity: 0;                      /* bắt đầu từ mờ hoàn toàn */
+    animation: hienTen 8s infinite;  /* chu kì 8 giây, lặp mãi mãi */
+    white-space: nowrap;
+}
+
+/* Dòng chữ lớn hơn và cách đều */
+#tenTrongTim span:nth-child(1) { /* Lê Thanh */
+    font-size: 48px;
+    display: block;
+    text-shadow: 
+        0 0 20px #ff69b4,
+        0 0 40px #ff1493,
+        0 0 70px #ff1493,
+        0 0 100px #ff69b4;
+}
+
+#tenTrongTim span:nth-child(2) { /* Ngân */
+    font-size: 68px;                 /* chữ Ngân to hơn, nổi bật */
+    display: block;
+    margin-top: -10px;
+    text-shadow: 
+        0 0 25px #ff69b4,
+        0 0 50px #ff1493,
+        0 0 90px #ff1493,
+        0 0 130px #ff69b4;
+}
+
+/* Hiệu ứng hiện dần → sáng rực → mờ dần → tắt */
+@keyframes hienTen {
+    0%   { opacity: 0;    transform: translate(-50%, -50%) scale(0.8); }
+    15%  { opacity: 1;    transform: translate(-50%, -50%) scale(1); }
+    40%  { opacity: 1;    transform: translate(-50%, -50%) scale(1.05); }  /* đỉnh sáng */
+    60%  { opacity: 0.7;  transform: translate(-50%, -50%) scale(1); }
+    85%  { opacity: 0;    transform: translate(-50%, -50%) scale(0.9); }
+    100% { opacity: 0; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    #tenTrongTim span:nth-child(1) { font-size: 36px; }
+    #tenTrongTim span:nth-child(2) { font-size: 52px; }
+}
