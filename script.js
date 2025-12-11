@@ -1,3 +1,4 @@
+
 // ==================== CODE GỐC CỦA BẠN – CHỈ SỬA 2 CHỖ NHỎ ====================
 
 const canvas = document.getElementById('pinkboard');
@@ -14,7 +15,7 @@ resize();
 // Settings gốc
 const settings = {
     particles: {
-        length: 1500,
+        length: 500,
         duration: 2,
         velocity: 135,
         effect: -0.35,
@@ -201,20 +202,17 @@ render();
 const rainCanvas = document.getElementById('heartRain');
 const rctx = rainCanvas.getContext('2d');
 function resizeRainCanvas() {
-    rainCanvas.width = window.innerWidth * devicePixelRatio;
-    rainCanvas.height = window.innerHeight * devicePixelRatio;
-    function resizeRainCanvas() {
-        rainCanvas.width = window.innerWidth;
-        rainCanvas.height = window.innerHeight;
-    }
-    
+    rainCanvas.width = window.innerWidth;
+    rainCanvas.height = window.innerHeight;
 }
+resizeRainCanvas();
+window.addEventListener('resize', resizeRainCanvas);
 resizeRainCanvas();
 window.addEventListener('resize', resizeRainCanvas);
 rainCanvas.width = window.innerWidth;
 rainCanvas.height = window.innerHeight;
 const hearts = [];
-const maxHearts = 150;
+const maxHearts = 80;
 const spawnRate = 0.4;
 
 function drawRainHeart(x, y, size, opacity = 1, rotate = 0) {
@@ -253,7 +251,7 @@ function animateRain() {
     timeRain += 0.02;
 
     for (let i = 0; i < spawnRate; i++) {
-        if (hearts.length < maxHearts || Math.random() < 0.7) createHeart();
+        if (hearts.length < maxHearts) createHeart();
     }
 
     for (let i = hearts.length - 1; i >= 0; i--) {
@@ -275,5 +273,39 @@ window.addEventListener('resize', () => {
     canvas.height = window.innerHeight;
 });
 
-animateRain();
-render();
+// GỘP CHUNG 1 VÒNG LẶP DUY NHẤT
+function animate() {
+    // particle bắn tim
+    const newTime = new Date().getTime() / 1000;
+    const deltaTime = newTime - (time || newTime);
+    time = newTime;
+
+    context.clearRect(0, 0, canvas.width, canvas.height);
+
+    let amount = particleRate * deltaTime;
+    for (let i = 0; i < amount; i++) {
+        const pos = pointOnHeart(Math.PI - 2 * Math.PI * Math.random());
+        const dir = pos.clone().length(settings.particles.velocity);
+        particles.add(canvas.width / 2 + pos.x, canvas.height / 2 - pos.y, dir.x, -dir.y);
+    }
+    particles.update(deltaTime);
+    particles.draw(context, image);
+
+    // mưa tim
+    rctx.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+    timeRain += 0.02;
+
+    if (hearts.length < maxHearts) createHeart();
+
+    for (let i = hearts.length - 1; i >= 0; i--) {
+        const h = hearts[i];
+        h.y += h.speed;
+        h.x += Math.sin(timeRain + i) * h.sway * 0.5;
+        h.rotate += h.rotateSpeed;
+        drawRainHeart(h.x, h.y, h.size, h.opacity, h.rotate);
+        if (h.y > rainCanvas.height + 50) hearts.splice(i, 1);
+    }
+
+    requestAnimationFrame(animate);
+}
+animate();   // khởi động
