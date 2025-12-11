@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   
+    <title>I Love You ♡</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,24 +17,20 @@
     </div>
     
   <!-- Nhạc tự động phát ngay khi mở trang (có tiếng luôn, không cần nút) -->
-<audio id="nhacnen" loop playsinline>
-  <source src="For Ya.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-  // Cách chắc chắn nhất 2025: chạy muted trước → bật tiếng ngay khi người dùng tương tác lần đầu
-  const audio = document.getElementById('nhacnen');
-
-  // Thử phát ngay (muted) khi trang tải xong
-  window.addEventListener('load', () => {
-    audio.muted = true;
-    audio.play();
-  });
-
-  // Khi người dùng click/chạm bất kỳ đâu trên trang → bật tiếng luôn
-  document.body.addEventListener('click', () => {
-    audio.muted = false;
-  }, { once: true }); // chỉ chạy 1 lần thôi
+  <audio id="nhacnen" loop preload="auto">
+    <source src="For Ya.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  
+  <script>
+    const audio = document.getElementById('nhacnen');
+    
+    // Click hoặc chạm bất kỳ đâu trên trang → bật/tắt nhạc
+    document.documentElement.addEventListener('click', () => {
+      audio.paused ? audio.play() : audio.pause();
+    }, { once: false });
+  </script>
 </script>
 </body>
 </html>
+
