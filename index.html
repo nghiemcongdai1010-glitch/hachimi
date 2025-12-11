@@ -16,7 +16,25 @@
         <span>Ngân</span>
     </div>
     
-    <!-- Di chuyển script nhạc vào đây nha -->
-    <script src="music.js"></script>
+  <!-- Nhạc tự động phát ngay khi mở trang (có tiếng luôn, không cần nút) -->
+<audio id="nhacnen" loop playsinline>
+  <source src="For Ya.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Cách chắc chắn nhất 2025: chạy muted trước → bật tiếng ngay khi người dùng tương tác lần đầu
+  const audio = document.getElementById('nhacnen');
+
+  // Thử phát ngay (muted) khi trang tải xong
+  window.addEventListener('load', () => {
+    audio.muted = true;
+    audio.play();
+  });
+
+  // Khi người dùng click/chạm bất kỳ đâu trên trang → bật tiếng luôn
+  document.body.addEventListener('click', () => {
+    audio.muted = false;
+  }, { once: true }); // chỉ chạy 1 lần thôi
+</script>
 </body>
 </html>
