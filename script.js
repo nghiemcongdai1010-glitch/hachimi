@@ -212,7 +212,7 @@ window.addEventListener('resize', resizeRainCanvas);
 rainCanvas.width = window.innerWidth;
 rainCanvas.height = window.innerHeight;
 const hearts = [];
-const maxHearts = 40;
+const maxHearts = 80;
 const spawnRate = 0.4;
 
 function drawRainHeart(x, y, size, opacity = 1, rotate = 0) {
